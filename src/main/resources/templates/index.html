@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        window.temporal = {};
+        window.temporal.key = /*[[${@environment.getProperty('api.key')}]]*/ '';
+        /*]]>*/
+    </script>
+</head>
+<body>
+    <div id="mensaje"></div>
+    <header class="centrado_horizontal">
+        <img src="https://linktic.com/media/2024/03/Logo-LinkTIC.png">
+        <h2>Productos</h2>
+        <div class="barra-controles">
+            <div class="control-pagina">
+                <span id="paginaValue">carga</span>
+                <span>tamaño</span><input class="inputtamanio">
+                <button class="navegacion" onclick="window.controlProducto.ajustarTamanio()">Ajustar Tamaño</button>
+            </div>
+            <nav>
+                <button onclick="window.controlProducto.actualizarCarga()">Actualizar</button>
+                <button onclick="window.controlProducto.mostrarPanelProducto(null, MODO.CREAR)">Crear</button>
+                <button onclick="window.controlProducto.navegacion(-1)" class="navegacion"><</button>
+                <button onclick="window.controlProducto.navegacion(1)" class="navegacion">></button>
+            </nav>
+        </div>
+    </header>
+    <table id="tablaProductos" class = "tabla-estilizada">
+        <thead>
+        <tr>
+            <th>id producto</th>
+            <th class="nombre">nombre</th>
+            <th class="descripcion">valor</th>
+            <th>descripcion</th>
+            <th>cantidad/stock</th>
+            <th class="acciones">Acciones</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <script th:src="@{/js/utilidades.js}"></script>
+
+    <div id="modalCrearProducto" class="modal" style="display: none">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="window.controlProducto.mostrarPanelProducto()">&times;</span>
+            <h3 class="titleProducto">Producto</h3>
+            <form id="formCrearProducto">
+                <div class="pares idProductoActualizar" style="display: none">
+                    <label>ID: </label>
+                    <label id="idProductoActualizar"></label>
+                </div>
+                <div class="pares">
+                    <label>Nombre (obligatorio)</label>
+                    <input type="text" id="nuevoNombreProducto" required>
+                </div>
+                <div class="pares">
+                    <label>Descripción: (obligatorio)</label>
+                    <input type="text" id="nuevoDescripcionProducto" required>
+                </div>
+                <div class="pares">
+                    <label>Precio (obligatorio):</label>
+                    <input type="number" id="nuevoPrecioProducto" step="0.01" required>
+                </div>
+                <div class="pares">
+                    <label>Cantidad/Stock (obligatorio):</label>
+                    <input type="number" id="nuevoStockProducto" required>
+                </div>
+                <button type="submit">Guardar</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

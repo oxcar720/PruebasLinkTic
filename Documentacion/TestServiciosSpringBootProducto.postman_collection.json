@@ -1,0 +1,250 @@
+{
+	"info": {
+		"_postman_id": "1dabd4f9-b8b8-42cb-9b7e-049914e31be6",
+		"name": "TestServiciosSpringBootProducto",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "30205372"
+	},
+	"item": [
+		{
+			"name": "producto->Crear",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "CLAVE_SECRETA_PARA_LINKTIC",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nombre\": \"Laptop gamer ultra\",\r\n  \"valor\": 1200,\r\n  \"descripcion\": \"Laptop gama alta, 32GB RAM y procesador i7 ultra\",\r\n  \"cantidad\": 10\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/producto/crear"
+			},
+			"response": []
+		},
+		{
+			"name": "producto->Listar",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "CLAVE_SECRETA_PARA_LINKTIC",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/producto/listar?pagina=0&tamanio=2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"producto",
+						"listar"
+					],
+					"query": [
+						{
+							"key": "pagina",
+							"value": "0"
+						},
+						{
+							"key": "tamanio",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "producto->Listar Sin validación api key",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/producto/listar?pagina=2&tamanio=2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"producto",
+						"listar"
+					],
+					"query": [
+						{
+							"key": "pagina",
+							"value": "2"
+						},
+						{
+							"key": "tamanio",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "producto->Actualizar",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "CLAVE_SECRETA_PARA_LINKTIC",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"idProducto\": 25,\r\n  \"nombre\": \"Laptop Dell 2026 mejorada\",\r\n  \"valor\": 1500,\r\n  \"descripcion\": \"Nueva versión con mejor GPU\",\r\n  \"cantidad\": 5\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/producto/actualizar"
+			},
+			"response": []
+		},
+		{
+			"name": "producto->Obtener por id",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "CLAVE_SECRETA_PARA_LINKTIC",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/producto/66"
+			},
+			"response": []
+		},
+		{
+			"name": "producto->Eliminar",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "CLAVE_SECRETA_PARA_LINKTIC",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/producto/eliminar/33"
+			},
+			"response": []
+		},
+		{
+			"name": "inventario->consultar Cantidad",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "CLAVE_SECRETA_PARA_LINKTIC",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/inventario/19"
+			},
+			"response": []
+		},
+		{
+			"name": "inventario->actualizar Cantidad",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "CLAVE_SECRETA_PARA_LINKTIC",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n{\r\n  \"idProducto\": 19,\r\n  \"cantidadDisponible\": 102\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/inventario/actualizar"
+			},
+			"response": []
+		}
+	]
+}

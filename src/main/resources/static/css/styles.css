@@ -1,0 +1,164 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+.centrado_horizontal{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.barra-controles {
+    min-width: 900px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.control-pagina {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-pagina input {
+    width: 30px;
+    padding: 4px 6px;
+}
+
+.barra-controles nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.barra-controles nav button.navegacion {
+    font-weight: bold;
+}
+
+#mensaje {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  z-index: 1000;
+}
+
+.mensaje.error {
+  background-color: #ff4d4d;
+  color: white;
+}
+
+.mensaje.exito {
+  background-color: #4CAF50;
+  color: white;
+}
+
+button {
+  padding: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  border-radius: 5px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.centrado_horizontal{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tabla-estilizada {
+    margin: 0 auto;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    max-width: 900px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.tabla-estilizada th,
+.tabla-estilizada td {
+  border: 1px solid #ccc; /* color gris suave */
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.tabla-estilizada thead {
+  background-color: #f4f4f4;
+}
+
+.tabla-estilizada tr:nth-child(even) {
+  background-color: #fafafa; /* filas alternadas */
+}
+
+.tabla-estilizada button {
+  margin-right: 5px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tabla-estilizada td.nombre,
+.tabla-estilizada th.nombre {
+    max-width: 200px;          /* Ajusta según necesites */
+    overflow: hidden;           /* Oculta el exceso */
+    text-overflow: ellipsis;    /* Muestra "..." si es muy largo */
+    white-space: nowrap;        /* Evita que se rompa en varias líneas */
+}
+
+.tabla-estilizada td.descripcion,
+.tabla-estilizada th.descripcion {
+    max-width: 300px;          /* Ajusta según necesites */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Asegurar que los botones siempre estén en línea */
+.tabla-estilizada td.acciones {
+    white-space: nowrap;       /* Evita que los botones se pongan uno debajo del otro */
+}
+
+
+.modal {
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center; align-items: center;
+}
+
+.modal-contenido {
+  background: white;
+  padding: 20px;
+  border-radius: 6px;
+  width: 530px;
+  max-width: 90%;
+}
+.pares{
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cerrar {
+  float: right;
+  font-size: 20px;
+  cursor: pointer;
+}
